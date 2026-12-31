@@ -2587,6 +2587,7 @@
         fd.append('_template', 'table');
         fd.append('_captcha', 'false');
         fd.append('_subject', subject);
+        fd.append('_url', (window.location.href && window.location.href.startsWith('http')) ? window.location.href : 'https://karrieyolanno-alt.github.io/');
 
         const addField = (label, value) => {
           if (value === undefined || value === null || String(value).trim() === '') return;
@@ -2635,12 +2636,12 @@
         const res = await fetch('https://formsubmit.co/karrieyolanno@gmail.com', {
           method: 'POST',
           body: fd,
-          headers: { Accept: 'application/json' },
+          mode: 'no-cors',
         });
-        if (res.ok) {
+        if (res.ok || res.type === 'opaque') {
           return true;
         }
-        console.warn('FormSubmit status:', res.status);
+        console.warn('FormSubmit status:', res.status, res.type);
         return false;
       } catch (err) {
         console.warn('FormSubmit error:', err);
