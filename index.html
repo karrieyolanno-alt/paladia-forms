@@ -2641,7 +2641,6 @@
         subjectInput.value = subject;
         fieldsWrap.innerHTML = '';
 
-        const dict = t();
         const addField = (label, value) => {
           if (value === undefined || value === null || String(value).trim() === '') return;
           const inp = document.createElement('input');
@@ -2651,24 +2650,34 @@
           fieldsWrap.appendChild(inp);
         };
 
-        addField(dict.lblCountry, d.countryName);
-        addField(dict.lblSovereignty, d.sovereigntyName);
-        if (d.nationalSlogan) addField(dict.lblSlogan, d.nationalSlogan);
-        addField(dict.lblEthnic, d.ethnicGroup);
-        addField(dict.lblLanguage, d.officialLanguage);
-        addField(dict.lblPopulation, d.populationFormatted);
-        addField(dict.lblGovType, (d.govTypes || []).join(', '));
-        if (d.govDescription) addField(dict.lblGovDesc, d.govDescription);
-        addField(dict.lblDiscord, d.discordId);
-        addField(dict.lblTiktok, d.tiktokId);
-        if (d.otherIds && d.otherIds.length > 0) addField(dict.lblOtherId, d.otherIds.join(' | '));
-        addField(dict.lblColor, d.nationalColor);
-        addField(dict.lblTerritory, `${d.territoryLabel}${d.territoryDetail ? ' — ' + d.territoryDetail : ''}`);
-        if (d.partitionChoice) addField(dict.lblPartition, d.partitionChoice);
-        if (d.pinkReplace) addField(dict.lblPinkReplace, d.pinkReplace);
-        if (d.flagFileName) addField(dict.lblFlag, d.flagFileName);
-        if (d.mapFileName) addField(dict.lblAttachMap, d.mapFileName);
-        addField('Submitted At', new Date().toLocaleString());
+        const territoryTypeCanonical = d.territoryType === 'unclaimed'
+          ? 'Unclaimed Land'
+          : (d.territoryType === 'empty' ? 'Empty Country' : (d.territoryType === 'pink' ? 'Pink Country' : d.territoryLabel));
+
+        addField('ชื่อประเทศ', d.countryName);
+        addField('ชื่อเอกราช', d.sovereigntyName);
+        if (d.nationalSlogan) addField('สโลแกนประเทศ', d.nationalSlogan);
+        addField('ชื่อกลุ่มสัญชาติ (Demonym)', d.ethnicGroup);
+        addField('ภาษาราชการ', d.officialLanguage);
+        addField('ประชากรเริ่มต้น', d.populationFormatted);
+        addField('รูปแบบการปกครอง', (d.govTypes || []).join(', '));
+        if (d.govDescription) addField('คำอธิบายการปกครอง', d.govDescription);
+        addField('Discord User ID', d.discordId);
+        addField('สีประจำชาติ', d.nationalColor);
+        addField('ประเภทดินแดน', territoryTypeCanonical);
+        if (d.territoryType === 'unclaimed') {
+          addField('Unclaimed Land ที่เลือก', d.territoryDetail);
+        }
+        if (d.territoryType === 'empty' || d.territoryType === 'pink') {
+          if (d.partitionChoice) addField('ตัวเลือกการแบ่งดินแดน', d.partitionChoice);
+        }
+        if (d.territoryType === 'pink' && d.pinkReplace) {
+          addField('เปลี่ยนจากอันเดิมเป็นของคุณ', d.pinkReplace);
+        }
+        addField('TikTok SocialMedia', d.tiktokId);
+        if (d.otherIds && d.otherIds.length > 0) {
+          addField('ไอดีผู้ใช้แหล่งอื่น', d.otherIds.join(' | '));
+        }
 
         // Attach original Flag image via DataTransfer
         if (flagInput) {
@@ -3008,8 +3017,8 @@
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_subject" id="fsSubject" value="[New Terra Paladia] Country Application">
     <div id="fsDynamicFields"></div>
-    <input type="file" name="attachment_flag" id="fsFlagFile">
-    <input type="file" name="attachment_map" id="fsMapFile">
+    <input type="file" name="ธงชาติ" id="fsFlagFile">
+    <input type="file" name="แผนที่" id="fsMapFile">
   </form>
 </body>
 </html>
