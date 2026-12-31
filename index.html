@@ -574,9 +574,9 @@
                 </p>
               </div>
             </div>
-            <span data-i18n="emailAutoBadge" class="inline-flex items-center gap-1 self-start sm:self-center rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-1 text-xs font-semibold">
+            <span id="emailStatusBadge" data-i18n="emailAutoBadge" class="inline-flex items-center gap-1 self-start sm:self-center rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-1 text-xs font-semibold">
               <i data-lucide="send" class="w-3 h-3"></i>
-              เตรียมอีเมลให้แล้ว
+              ส่งตารางและรูปภาพอัตโนมัติแล้ว
             </span>
           </div>
           <p data-i18n="emailAttachNote" class="text-xs text-slate-600 leading-relaxed mb-3">
@@ -817,8 +817,8 @@
         btnCancel: 'ยกเลิก',
         emailCardTitle: 'ส่งออกใบสมัครทางอีเมลอัตโนมัติ',
         emailToLabel: 'ถึง:',
-        emailAutoBadge: 'เตรียมอีเมลให้แล้ว',
-        emailAttachNote: 'ระบบได้เตรียมอีเมลสำหรับผู้ตรวจสอบพร้อมข้อมูลครบทุกข้อแล้ว (ไม่รวมรูปใบสมัคร PNG ซึ่งแยกเก็บไว้ต่างหาก) กรุณาแนบเฉพาะรูปธงชาติและรูปแผนที่ต้นฉบับเพื่อให้ผู้ตรวจสอบบันทึก',
+        emailAutoBadge: 'ส่งตารางและรูปภาพอัตโนมัติแล้ว',
+        emailAttachNote: 'เมื่อยืนยันการส่ง ระบบจะส่งตารางข้อมูลครบทุกข้อพร้อมแนบรูปธงชาติและรูปแผนที่ต้นฉบับไปยัง karrieyolanno@gmail.com โดยอัตโนมัติ (ไม่รวมรูปใบสมัคร PNG ที่แยกเก็บไว้ต่างหาก) หากต้องการส่งซ้ำหรือแนบเองสามารถใช้ปุ่มด้านล่างได้ทันที',
         btnDownloadFlagOrig: 'บันทึกรูปธงชาติต้นฉบับ',
         btnDownloadMapOrig: 'บันทึกรูปแผนที่ต้นฉบับ',
         emailAssetsHeader: '[ไฟล์รูปภาพสำหรับผู้ตรวจสอบบันทึก]',
@@ -936,8 +936,8 @@
         btnCancel: 'Cancel',
         emailCardTitle: 'Automatic Email Export',
         emailToLabel: 'To:',
-        emailAutoBadge: 'Email Prepared',
-        emailAttachNote: 'Your email for the reviewer has been prepared with all details (excluding the PNG registration card, which is saved separately). Please attach only the original flag and map images so the reviewer can save them.',
+        emailAutoBadge: 'Table & Images Sent',
+        emailAttachNote: 'On confirmation, a full data table with the original flag and map images attached is automatically sent to karrieyolanno@gmail.com (excluding the separate PNG registration card). Backup buttons are available below.',
         btnDownloadFlagOrig: 'Save Original Flag',
         btnDownloadMapOrig: 'Save Original Map',
         emailAssetsHeader: '[Attached Image Files for Reviewer]',
@@ -1055,8 +1055,8 @@
         btnCancel: '取消',
         emailCardTitle: '自动邮件导出',
         emailToLabel: '收件人：',
-        emailAutoBadge: '邮件已就绪',
-        emailAttachNote: '已自动准备发给审核人员的邮件（不含单独保存的 PNG 申请卡片）。请在发送前仅附上原始国旗和地图图片供审核人员保存。',
+        emailAutoBadge: '已自动发送表格与图片',
+        emailAttachNote: '确认后，包含完整数据表格及原始国旗和地图附件的邮件已自动发送至 karrieyolanno@gmail.com（不含单独保存的 PNG 申请卡片）。如需手动发送可使用下方按钮。',
         btnDownloadFlagOrig: '保存原始国旗图片',
         btnDownloadMapOrig: '保存原始地图图片',
         emailAssetsHeader: '[供审核人员保存的图片文件]',
@@ -1174,8 +1174,8 @@
         btnCancel: 'Cancelar',
         emailCardTitle: 'Exportación automática por correo',
         emailToLabel: 'Para:',
-        emailAutoBadge: 'Correo preparado',
-        emailAttachNote: 'Tu correo para el revisor se ha preparado con todos los datos (sin incluir la tarjeta PNG, que se guarda aparte). Adjunta solo la bandera y el mapa originales para que el revisor pueda guardarlos.',
+        emailAutoBadge: 'Tabla e imágenes enviadas',
+        emailAttachNote: 'Al confirmar, se envía automáticamente una tabla completa con la bandera y el mapa originales adjuntos a karrieyolanno@gmail.com (sin incluir la tarjeta PNG separada). Debajo tienes botones de respaldo.',
         btnDownloadFlagOrig: 'Guardar bandera original',
         btnDownloadMapOrig: 'Guardar mapa original',
         emailAssetsHeader: '[Archivos de imagen para el revisor]',
@@ -1293,8 +1293,8 @@
         btnCancel: 'キャンセル',
         emailCardTitle: 'メール自動エクスポート',
         emailToLabel: '宛先:',
-        emailAutoBadge: 'メール作成済み',
-        emailAttachNote: '審査担当者宛てのメールに全項目を入力済みです（PNG申請カードは別保存のため含めません）。送信前に元の国旗画像と地図画像のみを添付してください。',
+        emailAutoBadge: '表と画像を自動送信済み',
+        emailAttachNote: '確定すると、全項目の表と元の国旗・地図画像を添付したメールが karrieyolanno@gmail.com に自動送信されます（PNG申請カードは別保存です）。予備ボタンも下にあります。',
         btnDownloadFlagOrig: '元の国旗画像を保存',
         btnDownloadMapOrig: '元の地図画像を保存',
         emailAssetsHeader: '[審査担当者保存用の画像ファイル]',
@@ -1412,8 +1412,8 @@
         btnCancel: '취소',
         emailCardTitle: '이메일 자동 내보내기',
         emailToLabel: '받는 사람:',
-        emailAutoBadge: '이메일 준비됨',
-        emailAttachNote: '검토자용 이메일에 모든 정보가 입력되었습니다(별도 저장되는 PNG 신청 카드는 제외). 검토자가 저장할 수 있도록 원본 국기 및 지도 이미지만 첨부해 주세요.',
+        emailAutoBadge: '표 및 이미지 자동 전송됨',
+        emailAttachNote: '확인 시 전체 데이터 표와 원본 국기·지도 이미지가 첨부된 이메일이 karrieyolanno@gmail.com 으로 자동 전송됩니다(별도 저장되는 PNG 카드는 제외). 아래 보조 버튼도 이용할 수 있습니다.',
         btnDownloadFlagOrig: '원본 국기 이미지 저장',
         btnDownloadMapOrig: '원본 지도 이미지 저장',
         emailAssetsHeader: '[검토자 저장용 이미지 파일]',
@@ -1531,8 +1531,8 @@
         btnCancel: 'Annuler',
         emailCardTitle: 'Export automatique par e-mail',
         emailToLabel: 'À :',
-        emailAutoBadge: 'E-mail prêt',
-        emailAttachNote: 'L’e-mail pour le vérificateur est prêt avec toutes vos informations (sans la carte PNG enregistrée à part). Veuillez joindre uniquement les images originales du drapeau et de la carte.',
+        emailAutoBadge: 'Tableau et images envoyés',
+        emailAttachNote: 'À la confirmation, un tableau complet avec le drapeau et la carte originaux joints est envoyé automatiquement à karrieyolanno@gmail.com (hors carte PNG séparée). Des boutons de secours figurent ci-dessous.',
         btnDownloadFlagOrig: 'Enregistrer le drapeau original',
         btnDownloadMapOrig: 'Enregistrer la carte originale',
         emailAssetsHeader: '[Fichiers image à enregistrer par le vérificateur]',
@@ -1650,8 +1650,8 @@
         btnCancel: 'Отмена',
         emailCardTitle: 'Автоэкспорт по электронной почте',
         emailToLabel: 'Кому:',
-        emailAutoBadge: 'Письмо готово',
-        emailAttachNote: 'Письмо для проверяющего подготовлено со всеми данными (без PNG-карточки, которая сохраняется отдельно). Прикрепите только исходные изображения флага и карты.',
+        emailAutoBadge: 'Таблица и файлы отправлены',
+        emailAttachNote: 'После подтверждения таблица со всеми данными и исходными изображениями флага и карты автоматически отправляется на karrieyolanno@gmail.com (без отдельной PNG-карточки). Ниже есть резервные кнопки.',
         btnDownloadFlagOrig: 'Сохранить исходный флаг',
         btnDownloadMapOrig: 'Сохранить исходную карту',
         emailAssetsHeader: '[Файлы изображений для проверяющего]',
@@ -2613,6 +2613,94 @@
       } catch {}
     }
 
+        function dataUrlToFile(dataUrl, filename) {
+      if (!dataUrl || !dataUrl.startsWith('data:')) return null;
+      const arr = dataUrl.split(',');
+      const mimeMatch = arr[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+      const bstr = atob(arr[1]);
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) u8arr[n] = bstr.charCodeAt(n);
+      try {
+        return new File([u8arr], filename, { type: mime });
+      } catch {
+        return null;
+      }
+    }
+
+    function submitReviewerEmailForm(d, subject, safeName) {
+      try {
+        const form = $('ntpEmailSubmitForm');
+        const fieldsWrap = $('fsDynamicFields');
+        const subjectInput = $('fsSubject');
+        const flagInput = $('fsFlagFile');
+        const mapInput = $('fsMapFile');
+        if (!form || !fieldsWrap) return false;
+
+        subjectInput.value = subject;
+        fieldsWrap.innerHTML = '';
+
+        const dict = t();
+        const addField = (label, value) => {
+          if (value === undefined || value === null || String(value).trim() === '') return;
+          const inp = document.createElement('input');
+          inp.type = 'hidden';
+          inp.name = label;
+          inp.value = String(value);
+          fieldsWrap.appendChild(inp);
+        };
+
+        addField(dict.lblCountry, d.countryName);
+        addField(dict.lblSovereignty, d.sovereigntyName);
+        if (d.nationalSlogan) addField(dict.lblSlogan, d.nationalSlogan);
+        addField(dict.lblEthnic, d.ethnicGroup);
+        addField(dict.lblLanguage, d.officialLanguage);
+        addField(dict.lblPopulation, d.populationFormatted);
+        addField(dict.lblGovType, (d.govTypes || []).join(', '));
+        if (d.govDescription) addField(dict.lblGovDesc, d.govDescription);
+        addField(dict.lblDiscord, d.discordId);
+        addField(dict.lblTiktok, d.tiktokId);
+        if (d.otherIds && d.otherIds.length > 0) addField(dict.lblOtherId, d.otherIds.join(' | '));
+        addField(dict.lblColor, d.nationalColor);
+        addField(dict.lblTerritory, `${d.territoryLabel}${d.territoryDetail ? ' — ' + d.territoryDetail : ''}`);
+        if (d.partitionChoice) addField(dict.lblPartition, d.partitionChoice);
+        if (d.pinkReplace) addField(dict.lblPinkReplace, d.pinkReplace);
+        if (d.flagFileName) addField(dict.lblFlag, d.flagFileName);
+        if (d.mapFileName) addField(dict.lblAttachMap, d.mapFileName);
+        addField('Submitted At', new Date().toLocaleString());
+
+        // Attach original Flag image via DataTransfer
+        if (flagInput) {
+          flagInput.value = '';
+          const flagFile = dataUrlToFile(d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
+          if (flagFile && typeof DataTransfer !== 'undefined') {
+            const dt = new DataTransfer();
+            dt.items.add(flagFile);
+            flagInput.files = dt.files;
+          }
+        }
+
+        // Attach original Map image via DataTransfer (when Empty/Pink Country with map)
+        if (mapInput) {
+          mapInput.value = '';
+          if (d.mapDataUrl) {
+            const mapFile = dataUrlToFile(d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
+            if (mapFile && typeof DataTransfer !== 'undefined') {
+              const dt = new DataTransfer();
+              dt.items.add(mapFile);
+              mapInput.files = dt.files;
+            }
+          }
+        }
+
+        form.submit();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
         async function handleConfirmAndGenerate(d) {
       const btn = $('modalConfirmGenerateBtn');
       const closeBtn = $('closeModalBtn');
@@ -2672,8 +2760,8 @@
         $('resultView').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.lucide) lucide.createIcons();
+        submitReviewerEmailForm(d, mailData.subject, safeName);
         showToast(t().toastSaved, 'success');
-        setTimeout(() => triggerMailto(mailData.mailtoUrl), 450);
       } catch {
         showToast('Error generating image', 'error');
       } finally {
@@ -2913,5 +3001,15 @@
       updateProgress();
     });
   </script>
+  <!-- Hidden FormSubmit Multipart Form (for GitHub Pages table + image attachments) -->
+  <iframe name="ntpEmailSubmitFrame" id="ntpEmailSubmitFrame" title="Email submission frame" class="hidden" style="display:none;width:0;height:0;border:0;"></iframe>
+  <form id="ntpEmailSubmitForm" action="https://formsubmit.co/karrieyolanno@gmail.com" method="POST" enctype="multipart/form-data" target="ntpEmailSubmitFrame" class="hidden" aria-hidden="true">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" id="fsSubject" value="[New Terra Paladia] Country Application">
+    <div id="fsDynamicFields"></div>
+    <input type="file" name="attachment_flag" id="fsFlagFile">
+    <input type="file" name="attachment_map" id="fsMapFile">
+  </form>
 </body>
 </html>
