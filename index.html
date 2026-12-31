@@ -560,55 +560,7 @@
           </button>
         </div>
 
-        <div id="emailExportCard" class="mb-6 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-4.5 h-4.5"></i>
-              </div>
-              <div>
-                <h3 data-i18n="emailCardTitle" class="text-sm font-bold text-slate-900">ส่งออกใบสมัครทางอีเมลอัตโนมัติ</h3>
-                <p class="text-xs text-slate-600">
-                  <span data-i18n="emailToLabel">ถึง:</span>
-                  <strong class="text-sky-800 font-semibold select-all">karrieyolanno@gmail.com</strong>
-                </p>
-              </div>
-            </div>
-            <span id="emailStatusBadge" data-i18n="emailAutoBadge" class="inline-flex items-center gap-1 self-start sm:self-center rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-1 text-xs font-semibold">
-              <i data-lucide="send" class="w-3 h-3"></i>
-              ส่งตารางและรูปภาพอัตโนมัติแล้ว
-            </span>
-          </div>
-          <p data-i18n="emailAttachNote" class="text-xs text-slate-600 leading-relaxed mb-3">
-            ระบบได้เตรียมอีเมลสำหรับผู้ตรวจสอบพร้อมข้อมูลครบทุกข้อแล้ว (ไม่รวมรูปใบสมัคร PNG ซึ่งแยกเก็บไว้ต่างหาก) กรุณาแนบเฉพาะรูปธงชาติและรูปแผนที่ต้นฉบับเพื่อให้ผู้ตรวจสอบบันทึก
-          </p>
-          <div id="reviewerAssetsWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
-            <button type="button" id="downloadFlagAssetBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 px-3.5 py-2 text-xs font-semibold text-amber-900 transition">
-              <i data-lucide="flag" class="w-3.5 h-3.5"></i>
-              <span data-i18n="btnDownloadFlagOrig">บันทึกรูปธงชาติต้นฉบับ</span>
-            </button>
-            <button type="button" id="downloadMapAssetBtn" class="hidden inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 px-3.5 py-2 text-xs font-semibold text-indigo-900 transition">
-              <i data-lucide="map" class="w-3.5 h-3.5"></i>
-              <span data-i18n="btnDownloadMapOrig">บันทึกรูปแผนที่ต้นฉบับ</span>
-            </button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <a id="openMailAppBtn" href="mailto:karrieyolanno@gmail.com" class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition">
-              <i data-lucide="mail-open" class="w-4 h-4"></i>
-              <span data-i18n="btnOpenMailApp">เปิดแอปอีเมล</span>
-            </a>
-            <a id="openGmailBtn" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border border-sky-300 px-4 py-2.5 text-xs sm:text-sm font-semibold text-sky-800 transition">
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-              <span data-i18n="btnOpenGmail">เปิด Gmail Web</span>
-            </a>
-            <button type="button" id="copyEmailTextBtn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 transition">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              <span data-i18n="btnCopyEmail">คัดลอกข้อความ</span>
-            </button>
-          </div>
-        </div>
-
-                <div class="rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
+        <div class="rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
           <img id="generatedCardPreview" src="" alt="รูปภาพใบสมัครประเทศจินตนาการ" class="w-full h-auto rounded-xl shadow-md border border-slate-200 bg-white">
         </div>
 
@@ -2744,25 +2696,7 @@
 
         const mailData = buildEmailExport(d);
         state.lastEmailText = `${mailData.subject}\n\n${mailData.body}`;
-        const openMailBtn = $('openMailAppBtn');
-        const openGmailBtn = $('openGmailBtn');
-        if (openMailBtn) openMailBtn.href = mailData.mailtoUrl;
-        if (openGmailBtn) openGmailBtn.href = mailData.gmailUrl;
 
-        state.lastFlagDataUrl = d.flagDataUrl || '';
-        state.lastFlagFileName = d.flagFileName || `${safeName}_flag.png`;
-        state.lastMapDataUrl = d.mapDataUrl || '';
-        state.lastMapFileName = d.mapFileName || `${safeName}_map.png`;
-        const flagAssetBtn = $('downloadFlagAssetBtn');
-        const mapAssetBtn = $('downloadMapAssetBtn');
-        const hasMap = Boolean(d.mapDataUrl);
-        if (flagAssetBtn) {
-          flagAssetBtn.classList.toggle('hidden', !d.flagDataUrl);
-          flagAssetBtn.classList.toggle('sm:col-span-2', !hasMap);
-        }
-        if (mapAssetBtn) {
-          mapAssetBtn.classList.toggle('hidden', !hasMap);
-        }
 
         closeConfirmModal();
         $('formContainer').classList.add('hidden');
@@ -2966,24 +2900,7 @@
         resetAll();
       });
 
-      $('downloadFlagAssetBtn').addEventListener('click', () => {
-        if (!state.lastFlagDataUrl) return;
-        triggerDownload(state.lastFlagDataUrl, state.lastFlagFileName || 'flag.png');
-      });
-
-      $('downloadMapAssetBtn').addEventListener('click', () => {
-        if (!state.lastMapDataUrl) return;
-        triggerDownload(state.lastMapDataUrl, state.lastMapFileName || 'map.png');
-      });
-
-      $('copyEmailTextBtn').addEventListener('click', () => {
-        if (!state.lastEmailText) return;
-        copyTextFallback(state.lastEmailText).then(() => {
-          showToast(t().emailCopiedToast, 'success');
-        });
-      });
-
-      $('downloadCardBtn').addEventListener('click', () => {
+$('downloadCardBtn').addEventListener('click', () => {
         if (state.generatedDataUrl) triggerDownload(state.generatedDataUrl, state.generatedFileName);
       });
       $('shareSaveBtn').addEventListener('click', async () => {
