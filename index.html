@@ -2623,13 +2623,34 @@
           addField('ไอดีผู้ใช้แหล่งอื่น', d.otherIds.join(' | '));
         }
 
-        // Attach original Flag & Map directly via FormData (avoids iOS Safari hidden-iframe & DataTransfer bugs)
+        // Attach Flag & Map directly via FormData (auto-compress only if > 1.5 MB so FormSubmit accepts large phone photos)
+        const prepareUploadFile = async (dataUrl, filename) => {
+          const rawFile = dataUrlToFile(dataUrl, filename);
+          if (!rawFile || rawFile.size <= 1.5 * 1024 * 1024) return rawFile;
+          try {
+            const img = await loadImage(dataUrl);
+            if (!img) return rawFile;
+            const maxDim = 1600;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+            if (blob && blob.size < rawFile.size) {
+              const jpgName = filename.replace(/\.[^.]+$/, '') + '.jpg';
+              return new File([blob], jpgName, { type: 'image/jpeg' });
+            }
+          } catch {}
+          return rawFile;
+        };
+
         if (d.flagDataUrl) {
-          const flagFile = dataUrlToFile(d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
+          const flagFile = await prepareUploadFile(d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
           if (flagFile) fd.append('ธงชาติ', flagFile, flagFile.name);
         }
         if (d.mapDataUrl) {
-          const mapFile = dataUrlToFile(d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
+          const mapFile = await prepareUploadFile(d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
           if (mapFile) fd.append('แผนที่', mapFile, mapFile.name);
         }
 
@@ -2639,13 +2660,12 @@
           mode: 'no-cors',
         });
         if (res.ok || res.type === 'opaque') {
-          return true;
+          return { ok: true };
         }
-        console.warn('FormSubmit status:', res.status, res.type);
-        return false;
+        return { ok: false, reason: `HTTP ${res.status || res.type}` };
       } catch (err) {
         console.warn('FormSubmit error:', err);
-        return false;
+        return { ok: false, reason: err && err.message ? err.message : 'Network/CORS Error' };
       }
     }
 
@@ -2690,9 +2710,10 @@
         $('resultView').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.lucide) lucide.createIcons();
-        submitReviewerEmailForm(d, mailData.subject, safeName).then(ok => {
-          if (!ok) {
-            showToast('ส่งข้อมูลเข้าอีเมลอัตโนมัติไม่สำเร็จ (กรุณาตรวจสอบการยืนยัน FormSubmit หรือเน็ต)', 'error');
+        submitReviewerEmailForm(d, mailData.subject, safeName).then(result => {
+          if (!result || !result.ok) {
+            const detail = result && result.reason ? ` [${result.reason}]` : '';
+            showToast(`ส่งข้อมูลเข้าอีเมลไม่สำเร็จ${detail}`, 'error');
           }
         });
         showToast(t().toastSaved, 'success');
