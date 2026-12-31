@@ -558,6 +558,10 @@
             <i data-lucide="download" class="w-4 h-4"></i>
             <span data-i18n="btnDownloadAgain">ดาวน์โหลดรูปภาพอีกครั้ง (PNG)</span>
           </button>
+          <button type="button" id="resendEmailBtn" class="sm:col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-3.5 text-sm font-bold text-white shadow transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span data-i18n="btnResendEmail">ส่งอีเมลอีกครั้ง</span>
+          </button>
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
@@ -759,6 +763,9 @@
         resultDesc: 'ระบบได้สั่งดาวน์โหลดไฟล์รูปภาพ (PNG) ให้อัตโนมัติแล้ว หากใช้มือถือสามารถกดปุ่มบันทึกลงอัลบั้มรูป / แชร์ หรือกดค้างที่รูปภาพด้านล่างเพื่อบันทึกลงคลังรูปภาพได้ทันที',
         btnShareSave: 'บันทึกลงอัลบั้มรูป / แชร์',
         btnDownloadAgain: 'ดาวน์โหลดรูปภาพอีกครั้ง (PNG)',
+        btnResendEmail: 'ส่งอีเมลอีกครั้ง',
+        emailSendingLabel: 'กำลังส่งอีเมล...',
+        emailResentOk: 'ส่งข้อมูลไปที่ karrieyolanno@gmail.com แล้ว (ตรวจสอบกล่องจดหมายหรือ Spam)',
         btnBackEdit: 'กลับไปแก้ไขข้อมูล',
         btnNewApp: 'กรอกใบสมัครใหม่',
         modalTitle: 'ตรวจสอบและยืนยันข้อมูลการสมัคร',
@@ -878,6 +885,9 @@
         resultDesc: 'Your PNG registration card has been automatically downloaded. On mobile, tap Save to Photos / Share or long-press the image below.',
         btnShareSave: 'Save to Photos / Share',
         btnDownloadAgain: 'Download Image Again (PNG)',
+        btnResendEmail: 'Send Email Again',
+        emailSendingLabel: 'Sending email...',
+        emailResentOk: 'Sent to karrieyolanno@gmail.com (check Inbox or Spam)',
         btnBackEdit: 'Back to Edit',
         btnNewApp: 'New Application',
         modalTitle: 'Review & Confirm Your Information',
@@ -997,6 +1007,9 @@
         resultDesc: '系统已自动下载 PNG 图片。手机用户可点击“保存到相册 / 分享”或长按下方图片保存。',
         btnShareSave: '保存到相册 / 分享',
         btnDownloadAgain: '重新下载图片 (PNG)',
+        btnResendEmail: '重新发送邮件',
+        emailSendingLabel: '正在发送邮件...',
+        emailResentOk: '已发送至 karrieyolanno@gmail.com（请检查收件箱或垃圾邮件）',
         btnBackEdit: '返回修改',
         btnNewApp: '填写新申请',
         modalTitle: '核对并确认申请信息',
@@ -1116,6 +1129,9 @@
         resultDesc: 'Tu imagen PNG se descargó automáticamente. En móvil puedes pulsar Guardar en Fotos / Compartir.',
         btnShareSave: 'Guardar en Fotos / Compartir',
         btnDownloadAgain: 'Descargar de nuevo (PNG)',
+        btnResendEmail: 'Enviar correo de nuevo',
+        emailSendingLabel: 'Enviando correo...',
+        emailResentOk: 'Enviado a karrieyolanno@gmail.com (revisa bandeja o Spam)',
         btnBackEdit: 'Volver a editar',
         btnNewApp: 'Nueva solicitud',
         modalTitle: 'Revisa y confirma tus datos',
@@ -1235,6 +1251,9 @@
         resultDesc: 'PNG 画像を自動ダウンロードしました。スマホでは「写真に保存 / 共有」または画像を長押ししてください。',
         btnShareSave: '写真に保存 / 共有',
         btnDownloadAgain: '画像をもう一度ダウンロード (PNG)',
+        btnResendEmail: 'メールを再送信',
+        emailSendingLabel: '送信中...',
+        emailResentOk: 'karrieyolanno@gmail.com に送信しました（受信箱または迷惑メールを確認）',
         btnBackEdit: '修正に戻る',
         btnNewApp: '新規登録',
         modalTitle: '入力内容の確認',
@@ -1354,6 +1373,9 @@
         resultDesc: 'PNG 이미지가 자동 다운로드되었습니다. 모바일에서는 아래 버튼이나 길게 눌러 저장하세요.',
         btnShareSave: '사진첩에 저장 / 공유',
         btnDownloadAgain: '이미지 다시 다운로드 (PNG)',
+        btnResendEmail: '이메일 다시 보내기',
+        emailSendingLabel: '이메일 전송 중...',
+        emailResentOk: 'karrieyolanno@gmail.com 으로 전송되었습니다 (받은편지함/스팸함 확인)',
         btnBackEdit: '수정하러 가기',
         btnNewApp: '새 신청서 작성',
         modalTitle: '입력 정보 확인',
@@ -1473,6 +1495,9 @@
         resultDesc: 'Votre image PNG a été téléchargée automatiquement.',
         btnShareSave: 'Enregistrer / Partager',
         btnDownloadAgain: 'Télécharger à nouveau (PNG)',
+        btnResendEmail: 'Renvoyer l’e-mail',
+        emailSendingLabel: 'Envoi en cours...',
+        emailResentOk: 'Envoyé à karrieyolanno@gmail.com (vérifiez boîte de réception ou spam)',
         btnBackEdit: 'Retour à l’édition',
         btnNewApp: 'Nouvelle demande',
         modalTitle: 'Vérifier et confirmer',
@@ -1592,6 +1617,9 @@
         resultDesc: 'Изображение PNG автоматически скачано.',
         btnShareSave: 'Сохранить / Поделиться',
         btnDownloadAgain: 'Скачать снова (PNG)',
+        btnResendEmail: 'Отправить письмо снова',
+        emailSendingLabel: 'Отправка...',
+        emailResentOk: 'Отправлено на karrieyolanno@gmail.com (проверьте входящие/спам)',
         btnBackEdit: 'Вернуться к правке',
         btnNewApp: 'Новая анкета',
         modalTitle: 'Проверьте и подтвердите данные',
@@ -2703,6 +2731,9 @@
 
         const mailData = buildEmailExport(d);
         state.lastEmailText = `${mailData.subject}\n\n${mailData.body}`;
+        state.lastSubmittedData = d;
+        state.lastEmailSubject = mailData.subject;
+        state.lastSafeName = safeName;
 
 
         closeConfirmModal();
@@ -2912,7 +2943,30 @@
         resetAll();
       });
 
-$('downloadCardBtn').addEventListener('click', () => {
+$('resendEmailBtn').addEventListener('click', async () => {
+        if (!state.lastSubmittedData) return;
+        const btn = $('resendEmailBtn');
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.classList.add('opacity-75', 'cursor-wait');
+        btn.innerHTML = `<svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" class="opacity-75"></path></svg> <span>${escapeHtml(t().emailSendingLabel)}</span>`;
+        try {
+          const result = await submitReviewerEmailForm(state.lastSubmittedData, state.lastEmailSubject, state.lastSafeName);
+          if (result && result.ok) {
+            showToast(t().emailResentOk, 'success');
+          } else {
+            const detail = result && result.reason ? ` [${result.reason}]` : '';
+            showToast(`ส่งข้อมูลเข้าอีเมลไม่สำเร็จ${detail}`, 'error');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-75', 'cursor-wait');
+          btn.innerHTML = originalHtml;
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      $('downloadCardBtn').addEventListener('click', () => {
         if (state.generatedDataUrl) triggerDownload(state.generatedDataUrl, state.generatedFileName);
       });
       $('shareSaveBtn').addEventListener('click', async () => {
