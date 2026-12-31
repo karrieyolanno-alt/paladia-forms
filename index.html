@@ -558,19 +558,10 @@
             <i data-lucide="download" class="w-4 h-4"></i>
             <span data-i18n="btnDownloadAgain">ดาวน์โหลดรูปภาพอีกครั้ง (PNG)</span>
           </button>
-          <form id="nativeFormSubmit" action="https://formsubmit.co/karrieyolanno@gmail.com" method="POST" enctype="multipart/form-data" target="_blank" class="sm:col-span-2">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_subject" id="nfsSubject" value="[New Terra Paladia] Country Application">
-            <input type="hidden" name="_url" id="nfsUrl" value="https://karrieyolanno-alt.github.io/">
-            <div id="nfsDynamicFields" class="hidden"></div>
-            <input type="file" name="ธงชาติ" id="nfsFlagFile" class="hidden" aria-hidden="true">
-            <input type="file" name="แผนที่" id="nfsMapFile" class="hidden" aria-hidden="true">
-            <button type="submit" id="resendEmailBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-3.5 text-sm font-bold text-white shadow transition">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span data-i18n="btnResendEmail">ส่งอีเมลอีกครั้ง</span>
-            </button>
-          </form>
+          <button type="button" id="resendDiscordBtn" class="sm:col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-5 py-3.5 text-sm font-bold text-white shadow transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span data-i18n="btnResendEmail">ส่งข้อมูลเข้า Discord อีกครั้ง</span>
+          </button>
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
@@ -772,9 +763,9 @@
         resultDesc: 'ระบบได้สั่งดาวน์โหลดไฟล์รูปภาพ (PNG) ให้อัตโนมัติแล้ว หากใช้มือถือสามารถกดปุ่มบันทึกลงอัลบั้มรูป / แชร์ หรือกดค้างที่รูปภาพด้านล่างเพื่อบันทึกลงคลังรูปภาพได้ทันที',
         btnShareSave: 'บันทึกลงอัลบั้มรูป / แชร์',
         btnDownloadAgain: 'ดาวน์โหลดรูปภาพอีกครั้ง (PNG)',
-        btnResendEmail: 'ส่งอีเมลอีกครั้ง',
-        emailSendingLabel: 'กำลังส่งอีเมล...',
-        emailResentOk: 'ส่งข้อมูลไปที่ karrieyolanno@gmail.com แล้ว (ตรวจสอบกล่องจดหมายหรือ Spam)',
+        btnResendEmail: 'ส่งข้อมูลเข้า Discord อีกครั้ง',
+        emailSendingLabel: 'กำลังส่งเข้า Discord...',
+        emailResentOk: 'ส่งข้อมูลและรูปภาพเข้า Discord เรียบร้อยแล้ว!',
         btnBackEdit: 'กลับไปแก้ไขข้อมูล',
         btnNewApp: 'กรอกใบสมัครใหม่',
         modalTitle: 'ตรวจสอบและยืนยันข้อมูลการสมัคร',
@@ -894,9 +885,9 @@
         resultDesc: 'Your PNG registration card has been automatically downloaded. On mobile, tap Save to Photos / Share or long-press the image below.',
         btnShareSave: 'Save to Photos / Share',
         btnDownloadAgain: 'Download Image Again (PNG)',
-        btnResendEmail: 'Send Email Again',
-        emailSendingLabel: 'Sending email...',
-        emailResentOk: 'Sent to karrieyolanno@gmail.com (check Inbox or Spam)',
+        btnResendEmail: 'Send to Discord Again',
+        emailSendingLabel: 'Sending to Discord...',
+        emailResentOk: 'Application and images sent to Discord!',
         btnBackEdit: 'Back to Edit',
         btnNewApp: 'New Application',
         modalTitle: 'Review & Confirm Your Information',
@@ -1016,9 +1007,9 @@
         resultDesc: '系统已自动下载 PNG 图片。手机用户可点击“保存到相册 / 分享”或长按下方图片保存。',
         btnShareSave: '保存到相册 / 分享',
         btnDownloadAgain: '重新下载图片 (PNG)',
-        btnResendEmail: '重新发送邮件',
-        emailSendingLabel: '正在发送邮件...',
-        emailResentOk: '已发送至 karrieyolanno@gmail.com（请检查收件箱或垃圾邮件）',
+        btnResendEmail: '重新发送至 Discord',
+        emailSendingLabel: '正在发送至 Discord...',
+        emailResentOk: '申请与图片已发送至 Discord！',
         btnBackEdit: '返回修改',
         btnNewApp: '填写新申请',
         modalTitle: '核对并确认申请信息',
@@ -1138,9 +1129,9 @@
         resultDesc: 'Tu imagen PNG se descargó automáticamente. En móvil puedes pulsar Guardar en Fotos / Compartir.',
         btnShareSave: 'Guardar en Fotos / Compartir',
         btnDownloadAgain: 'Descargar de nuevo (PNG)',
-        btnResendEmail: 'Enviar correo de nuevo',
-        emailSendingLabel: 'Enviando correo...',
-        emailResentOk: 'Enviado a karrieyolanno@gmail.com (revisa bandeja o Spam)',
+        btnResendEmail: 'Enviar a Discord de nuevo',
+        emailSendingLabel: 'Enviando a Discord...',
+        emailResentOk: '¡Solicitud e imágenes enviadas a Discord!',
         btnBackEdit: 'Volver a editar',
         btnNewApp: 'Nueva solicitud',
         modalTitle: 'Revisa y confirma tus datos',
@@ -1260,9 +1251,9 @@
         resultDesc: 'PNG 画像を自動ダウンロードしました。スマホでは「写真に保存 / 共有」または画像を長押ししてください。',
         btnShareSave: '写真に保存 / 共有',
         btnDownloadAgain: '画像をもう一度ダウンロード (PNG)',
-        btnResendEmail: 'メールを再送信',
-        emailSendingLabel: '送信中...',
-        emailResentOk: 'karrieyolanno@gmail.com に送信しました（受信箱または迷惑メールを確認）',
+        btnResendEmail: 'Discord に再送信',
+        emailSendingLabel: 'Discord に送信中...',
+        emailResentOk: 'Discord に申請と画像を送信しました！',
         btnBackEdit: '修正に戻る',
         btnNewApp: '新規登録',
         modalTitle: '入力内容の確認',
@@ -1382,9 +1373,9 @@
         resultDesc: 'PNG 이미지가 자동 다운로드되었습니다. 모바일에서는 아래 버튼이나 길게 눌러 저장하세요.',
         btnShareSave: '사진첩에 저장 / 공유',
         btnDownloadAgain: '이미지 다시 다운로드 (PNG)',
-        btnResendEmail: '이메일 다시 보내기',
-        emailSendingLabel: '이메일 전송 중...',
-        emailResentOk: 'karrieyolanno@gmail.com 으로 전송되었습니다 (받은편지함/스팸함 확인)',
+        btnResendEmail: 'Discord로 다시 보내기',
+        emailSendingLabel: 'Discord로 전송 중...',
+        emailResentOk: 'Discord로 신청서와 이미지가 전송되었습니다!',
         btnBackEdit: '수정하러 가기',
         btnNewApp: '새 신청서 작성',
         modalTitle: '입력 정보 확인',
@@ -1504,9 +1495,9 @@
         resultDesc: 'Votre image PNG a été téléchargée automatiquement.',
         btnShareSave: 'Enregistrer / Partager',
         btnDownloadAgain: 'Télécharger à nouveau (PNG)',
-        btnResendEmail: 'Renvoyer l’e-mail',
-        emailSendingLabel: 'Envoi en cours...',
-        emailResentOk: 'Envoyé à karrieyolanno@gmail.com (vérifiez boîte de réception ou spam)',
+        btnResendEmail: 'Renvoyer sur Discord',
+        emailSendingLabel: 'Envoi sur Discord...',
+        emailResentOk: 'Demande et images envoyées sur Discord !',
         btnBackEdit: 'Retour à l’édition',
         btnNewApp: 'Nouvelle demande',
         modalTitle: 'Vérifier et confirmer',
@@ -1626,9 +1617,9 @@
         resultDesc: 'Изображение PNG автоматически скачано.',
         btnShareSave: 'Сохранить / Поделиться',
         btnDownloadAgain: 'Скачать снова (PNG)',
-        btnResendEmail: 'Отправить письмо снова',
-        emailSendingLabel: 'Отправка...',
-        emailResentOk: 'Отправлено на karrieyolanno@gmail.com (проверьте входящие/спам)',
+        btnResendEmail: 'Отправить в Discord снова',
+        emailSendingLabel: 'Отправка в Discord...',
+        emailResentOk: 'Заявка и изображения отправлены в Discord!',
         btnBackEdit: 'Вернуться к правке',
         btnNewApp: 'Новая анкета',
         modalTitle: 'Проверьте и подтвердите данные',
@@ -2618,81 +2609,129 @@
       }
     }
 
-    function populateNativeFormSubmit(d, subject, safeName) {
-      const form = $('nativeFormSubmit');
-      const fieldsWrap = $('nfsDynamicFields');
-      const subjectInput = $('nfsSubject');
-      const urlInput = $('nfsUrl');
-      const flagInput = $('nfsFlagFile');
-      const mapInput = $('nfsMapFile');
-      if (!form || !fieldsWrap) return false;
+    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1588121897143369832/wF7hY0FF3rEZu9NMrLNRpnsVENaAZPlGalgQ77T4BosUCKrDApagJvX7Btq_P6s8MsxS';
 
-      if (subjectInput) subjectInput.value = subject;
-      if (urlInput) {
-        urlInput.value = (window.location.href && window.location.href.startsWith('http'))
-          ? window.location.href
-          : 'https://karrieyolanno-alt.github.io/';
-      }
-      fieldsWrap.innerHTML = '';
-
-      const addField = (label, value) => {
-        if (value === undefined || value === null || String(value).trim() === '') return;
-        const inp = document.createElement('input');
-        inp.type = 'hidden';
-        inp.name = label;
-        inp.value = String(value);
-        fieldsWrap.appendChild(inp);
-      };
-
-      const territoryTypeCanonical = d.territoryType === 'unclaimed'
-        ? 'Unclaimed Land'
-        : (d.territoryType === 'empty' ? 'Empty Country' : (d.territoryType === 'pink' ? 'Pink Country' : d.territoryLabel));
-
-      addField('ชื่อประเทศ', d.countryName);
-      addField('ชื่อเอกราช', d.sovereigntyName);
-      if (d.nationalSlogan) addField('สโลแกนประเทศ', d.nationalSlogan);
-      addField('ชื่อกลุ่มสัญชาติ (Demonym)', d.ethnicGroup);
-      addField('ภาษาราชการ', d.officialLanguage);
-      addField('ประชากรเริ่มต้น', d.populationFormatted);
-      addField('รูปแบบการปกครอง', (d.govTypes || []).join(', '));
-      if (d.govDescription) addField('คำอธิบายการปกครอง', d.govDescription);
-      addField('Discord User ID', d.discordId);
-      addField('สีประจำชาติ', d.nationalColor);
-      addField('ประเภทดินแดน', territoryTypeCanonical);
-      if (d.territoryType === 'unclaimed') {
-        addField('Unclaimed Land ที่เลือก', d.territoryDetail);
-      }
-      if (d.territoryType === 'empty' || d.territoryType === 'pink') {
-        if (d.partitionChoice) addField('ตัวเลือกการแบ่งดินแดน', d.partitionChoice);
-      }
-      if (d.territoryType === 'pink' && d.pinkReplace) {
-        addField('เปลี่ยนจากอันเดิมเป็นของคุณ', d.pinkReplace);
-      }
-      addField('TikTok SocialMedia', d.tiktokId);
-      if (d.otherIds && d.otherIds.length > 0) {
-        addField('ไอดีผู้ใช้แหล่งอื่น', d.otherIds.join(' | '));
-      }
-
-      const attachFile = (inputEl, rawFile, dataUrl, fallbackName) => {
-        if (!inputEl) return;
+    async function prepareDiscordImage(rawFile, dataUrl, fallbackName) {
+      let file = rawFile || dataUrlToFile(dataUrl, fallbackName);
+      if (!file) return null;
+      // Compress large camera photos (> 2 MB) to stay comfortably within Discord limits & avoid mobile timeouts
+      if (file.size > 2 * 1024 * 1024) {
         try {
-          inputEl.value = '';
-          const fileObj = rawFile || dataUrlToFile(dataUrl, fallbackName);
-          if (fileObj && typeof DataTransfer !== 'undefined') {
-            const dt = new DataTransfer();
-            dt.items.add(fileObj);
-            inputEl.files = dt.files;
+          const img = await loadImage(dataUrl);
+          if (img) {
+            const maxDim = 1600;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+            if (blob && blob.size < file.size) {
+              const base = fallbackName.replace(/\.[^.]+$/, '');
+              file = new File([blob], `${base}.jpg`, { type: 'image/jpeg' });
+            }
           }
         } catch {}
-      };
-
-      attachFile(flagInput, state.rawFlagFile, d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
-      if (d.mapDataUrl) {
-        attachFile(mapInput, state.rawMapFile, d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
-      } else if (mapInput) {
-        mapInput.value = '';
       }
-      return true;
+      return file;
+    }
+
+    async function sendToDiscordWebhook(d, safeName) {
+      try {
+        const territoryTypeCanonical = d.territoryType === 'unclaimed'
+          ? 'Unclaimed Land'
+          : (d.territoryType === 'empty' ? 'Empty Country' : (d.territoryType === 'pink' ? 'Pink Country' : d.territoryLabel));
+
+        const fields = [
+          { name: 'ชื่อประเทศ', value: d.countryName || '-', inline: true },
+          { name: 'ชื่อเอกราช', value: d.sovereigntyName || '-', inline: true },
+        ];
+        if (d.nationalSlogan) {
+          fields.push({ name: 'สโลแกนประเทศ', value: d.nationalSlogan, inline: false });
+        }
+        fields.push(
+          { name: 'ชื่อกลุ่มสัญชาติ (Demonym)', value: d.ethnicGroup || '-', inline: true },
+          { name: 'ภาษาราชการ', value: d.officialLanguage || '-', inline: true },
+          { name: 'ประชากรเริ่มต้น', value: d.populationFormatted || '-', inline: true },
+          { name: 'รูปแบบการปกครอง', value: (d.govTypes || []).join(', ') || '-', inline: false },
+        );
+        if (d.govDescription) {
+          fields.push({ name: 'คำอธิบายการปกครอง', value: d.govDescription.slice(0, 1000), inline: false });
+        }
+        fields.push(
+          { name: 'Discord User ID', value: d.discordId || '-', inline: true },
+          { name: 'TikTok SocialMedia', value: d.tiktokId || '-', inline: true },
+        );
+        if (d.otherIds && d.otherIds.length > 0) {
+          fields.push({ name: 'ไอดีผู้ใช้แหล่งอื่น', value: d.otherIds.join(' | ').slice(0, 1000), inline: false });
+        }
+        fields.push(
+          { name: 'สีประจำชาติ', value: d.nationalColor || '-', inline: true },
+          { name: 'ประเภทดินแดน', value: territoryTypeCanonical || '-', inline: true },
+        );
+        if (d.territoryType === 'unclaimed' && d.territoryDetail) {
+          fields.push({ name: 'Unclaimed Land ที่เลือก', value: d.territoryDetail, inline: true });
+        }
+        if ((d.territoryType === 'empty' || d.territoryType === 'pink') && d.partitionChoice) {
+          fields.push({ name: 'ตัวเลือกการแบ่งดินแดน', value: d.partitionChoice, inline: true });
+        }
+        if (d.territoryType === 'pink' && d.pinkReplace) {
+          fields.push({ name: 'เปลี่ยนจากอันเดิมเป็นของคุณ', value: d.pinkReplace, inline: false });
+        }
+
+        const colorInt = /^#[0-9A-Fa-f]{6}$/.test(d.nationalColor || '')
+          ? parseInt(d.nationalColor.slice(1), 16)
+          : 0x1E3A5F;
+
+        const fd = new FormData();
+        const flagExt = (d.flagFileName && d.flagFileName.includes('.'))
+          ? d.flagFileName.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'png'
+          : 'png';
+        const flagFile = d.flagDataUrl
+          ? await prepareDiscordImage(state.rawFlagFile, d.flagDataUrl, `flag_${safeName}.${flagExt}`)
+          : null;
+
+        let mapFile = null;
+        if (d.mapDataUrl) {
+          const mapExt = (d.mapFileName && d.mapFileName.includes('.'))
+            ? d.mapFileName.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'png'
+            : 'png';
+          mapFile = await prepareDiscordImage(state.rawMapFile, d.mapDataUrl, `map_${safeName}.${mapExt}`);
+        }
+
+        const embed = {
+          title: `🌍 ใบสมัครประเทศใหม่: ${d.countryName}`,
+          color: colorInt,
+          fields: fields.slice(0, 25),
+          footer: { text: 'New Terra Paladia — A Planet of The Heavens' },
+          timestamp: new Date().toISOString(),
+        };
+        if (flagFile) {
+          embed.image = { url: `attachment://${flagFile.name}` };
+          fd.append('files[0]', flagFile, flagFile.name);
+        }
+        if (mapFile) {
+          fd.append(flagFile ? 'files[1]' : 'files[0]', mapFile, mapFile.name);
+        }
+
+        const payload = {
+          username: 'New Terra Paladia Bot',
+          embeds: [embed],
+        };
+        fd.append('payload_json', JSON.stringify(payload));
+
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          body: fd,
+        });
+        if (res.ok || res.status === 204) {
+          return { ok: true };
+        }
+        return { ok: false, reason: `HTTP ${res.status}` };
+      } catch (err) {
+        console.warn('Discord webhook error:', err);
+        return { ok: false, reason: err && err.message ? err.message : 'Network Error' };
+      }
     }
 
         async function handleConfirmAndGenerate(d) {
@@ -2739,7 +2778,14 @@
         $('resultView').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.lucide) lucide.createIcons();
-        populateNativeFormSubmit(d, mailData.subject, safeName);
+        sendToDiscordWebhook(d, safeName).then(result => {
+          if (result && result.ok) {
+            showToast(t().emailResentOk, 'success');
+          } else {
+            const detail = result && result.reason ? ` [${result.reason}]` : '';
+            showToast(`ส่งเข้า Discord ไม่สำเร็จ${detail}`, 'error');
+          }
+        });
         showToast(t().toastSaved, 'success');
       } catch {
         showToast('Error generating image', 'error');
@@ -2938,11 +2984,27 @@
         resetAll();
       });
 
-$('nativeFormSubmit').addEventListener('submit', () => {
-        if (state.lastSubmittedData) {
-          populateNativeFormSubmit(state.lastSubmittedData, state.lastEmailSubject, state.lastSafeName);
+$('resendDiscordBtn').addEventListener('click', async () => {
+        if (!state.lastSubmittedData) return;
+        const btn = $('resendDiscordBtn');
+        const originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.classList.add('opacity-75', 'cursor-wait');
+        btn.innerHTML = `<svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" class="opacity-75"></path></svg> <span>${escapeHtml(t().emailSendingLabel)}</span>`;
+        try {
+          const result = await sendToDiscordWebhook(state.lastSubmittedData, state.lastSafeName);
+          if (result && result.ok) {
+            showToast(t().emailResentOk, 'success');
+          } else {
+            const detail = result && result.reason ? ` [${result.reason}]` : '';
+            showToast(`ส่งเข้า Discord ไม่สำเร็จ${detail}`, 'error');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-75', 'cursor-wait');
+          btn.innerHTML = originalHtml;
+          if (window.lucide) lucide.createIcons();
         }
-        showToast(t().emailSendingLabel, 'info');
       });
 
       $('downloadCardBtn').addEventListener('click', () => {
