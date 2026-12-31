@@ -558,10 +558,19 @@
             <i data-lucide="download" class="w-4 h-4"></i>
             <span data-i18n="btnDownloadAgain">ดาวน์โหลดรูปภาพอีกครั้ง (PNG)</span>
           </button>
-          <button type="button" id="resendEmailBtn" class="sm:col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-3.5 text-sm font-bold text-white shadow transition">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span data-i18n="btnResendEmail">ส่งอีเมลอีกครั้ง</span>
-          </button>
+          <form id="nativeFormSubmit" action="https://formsubmit.co/karrieyolanno@gmail.com" method="POST" enctype="multipart/form-data" target="_blank" class="sm:col-span-2">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" id="nfsSubject" value="[New Terra Paladia] Country Application">
+            <input type="hidden" name="_url" id="nfsUrl" value="https://karrieyolanno-alt.github.io/">
+            <div id="nfsDynamicFields" class="hidden"></div>
+            <input type="file" name="ธงชาติ" id="nfsFlagFile" class="hidden" aria-hidden="true">
+            <input type="file" name="แผนที่" id="nfsMapFile" class="hidden" aria-hidden="true">
+            <button type="submit" id="resendEmailBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-3.5 text-sm font-bold text-white shadow transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span data-i18n="btnResendEmail">ส่งอีเมลอีกครั้ง</span>
+            </button>
+          </form>
         </div>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4">
@@ -2609,92 +2618,81 @@
       }
     }
 
-    async function submitReviewerEmailForm(d, subject, safeName) {
-      try {
-        const fd = new FormData();
-        fd.append('_template', 'table');
-        fd.append('_captcha', 'false');
-        fd.append('_subject', subject);
-        fd.append('_url', (window.location.href && window.location.href.startsWith('http')) ? window.location.href : 'https://karrieyolanno-alt.github.io/');
+    function populateNativeFormSubmit(d, subject, safeName) {
+      const form = $('nativeFormSubmit');
+      const fieldsWrap = $('nfsDynamicFields');
+      const subjectInput = $('nfsSubject');
+      const urlInput = $('nfsUrl');
+      const flagInput = $('nfsFlagFile');
+      const mapInput = $('nfsMapFile');
+      if (!form || !fieldsWrap) return false;
 
-        const addField = (label, value) => {
-          if (value === undefined || value === null || String(value).trim() === '') return;
-          fd.append(label, String(value));
-        };
-
-        const territoryTypeCanonical = d.territoryType === 'unclaimed'
-          ? 'Unclaimed Land'
-          : (d.territoryType === 'empty' ? 'Empty Country' : (d.territoryType === 'pink' ? 'Pink Country' : d.territoryLabel));
-
-        addField('ชื่อประเทศ', d.countryName);
-        addField('ชื่อเอกราช', d.sovereigntyName);
-        if (d.nationalSlogan) addField('สโลแกนประเทศ', d.nationalSlogan);
-        addField('ชื่อกลุ่มสัญชาติ (Demonym)', d.ethnicGroup);
-        addField('ภาษาราชการ', d.officialLanguage);
-        addField('ประชากรเริ่มต้น', d.populationFormatted);
-        addField('รูปแบบการปกครอง', (d.govTypes || []).join(', '));
-        if (d.govDescription) addField('คำอธิบายการปกครอง', d.govDescription);
-        addField('Discord User ID', d.discordId);
-        addField('สีประจำชาติ', d.nationalColor);
-        addField('ประเภทดินแดน', territoryTypeCanonical);
-        if (d.territoryType === 'unclaimed') {
-          addField('Unclaimed Land ที่เลือก', d.territoryDetail);
-        }
-        if (d.territoryType === 'empty' || d.territoryType === 'pink') {
-          if (d.partitionChoice) addField('ตัวเลือกการแบ่งดินแดน', d.partitionChoice);
-        }
-        if (d.territoryType === 'pink' && d.pinkReplace) {
-          addField('เปลี่ยนจากอันเดิมเป็นของคุณ', d.pinkReplace);
-        }
-        addField('TikTok SocialMedia', d.tiktokId);
-        if (d.otherIds && d.otherIds.length > 0) {
-          addField('ไอดีผู้ใช้แหล่งอื่น', d.otherIds.join(' | '));
-        }
-
-        // Attach Flag & Map directly via FormData (auto-compress only if > 1.5 MB so FormSubmit accepts large phone photos)
-        const prepareUploadFile = async (dataUrl, filename) => {
-          const rawFile = dataUrlToFile(dataUrl, filename);
-          if (!rawFile || rawFile.size <= 1.5 * 1024 * 1024) return rawFile;
-          try {
-            const img = await loadImage(dataUrl);
-            if (!img) return rawFile;
-            const maxDim = 1600;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const c = document.createElement('canvas');
-            c.width = Math.max(1, Math.round(img.width * scale));
-            c.height = Math.max(1, Math.round(img.height * scale));
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
-            if (blob && blob.size < rawFile.size) {
-              const jpgName = filename.replace(/\.[^.]+$/, '') + '.jpg';
-              return new File([blob], jpgName, { type: 'image/jpeg' });
-            }
-          } catch {}
-          return rawFile;
-        };
-
-        if (d.flagDataUrl) {
-          const flagFile = await prepareUploadFile(d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
-          if (flagFile) fd.append('ธงชาติ', flagFile, flagFile.name);
-        }
-        if (d.mapDataUrl) {
-          const mapFile = await prepareUploadFile(d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
-          if (mapFile) fd.append('แผนที่', mapFile, mapFile.name);
-        }
-
-        const res = await fetch('https://formsubmit.co/karrieyolanno@gmail.com', {
-          method: 'POST',
-          body: fd,
-          mode: 'no-cors',
-        });
-        if (res.ok || res.type === 'opaque') {
-          return { ok: true };
-        }
-        return { ok: false, reason: `HTTP ${res.status || res.type}` };
-      } catch (err) {
-        console.warn('FormSubmit error:', err);
-        return { ok: false, reason: err && err.message ? err.message : 'Network/CORS Error' };
+      if (subjectInput) subjectInput.value = subject;
+      if (urlInput) {
+        urlInput.value = (window.location.href && window.location.href.startsWith('http'))
+          ? window.location.href
+          : 'https://karrieyolanno-alt.github.io/';
       }
+      fieldsWrap.innerHTML = '';
+
+      const addField = (label, value) => {
+        if (value === undefined || value === null || String(value).trim() === '') return;
+        const inp = document.createElement('input');
+        inp.type = 'hidden';
+        inp.name = label;
+        inp.value = String(value);
+        fieldsWrap.appendChild(inp);
+      };
+
+      const territoryTypeCanonical = d.territoryType === 'unclaimed'
+        ? 'Unclaimed Land'
+        : (d.territoryType === 'empty' ? 'Empty Country' : (d.territoryType === 'pink' ? 'Pink Country' : d.territoryLabel));
+
+      addField('ชื่อประเทศ', d.countryName);
+      addField('ชื่อเอกราช', d.sovereigntyName);
+      if (d.nationalSlogan) addField('สโลแกนประเทศ', d.nationalSlogan);
+      addField('ชื่อกลุ่มสัญชาติ (Demonym)', d.ethnicGroup);
+      addField('ภาษาราชการ', d.officialLanguage);
+      addField('ประชากรเริ่มต้น', d.populationFormatted);
+      addField('รูปแบบการปกครอง', (d.govTypes || []).join(', '));
+      if (d.govDescription) addField('คำอธิบายการปกครอง', d.govDescription);
+      addField('Discord User ID', d.discordId);
+      addField('สีประจำชาติ', d.nationalColor);
+      addField('ประเภทดินแดน', territoryTypeCanonical);
+      if (d.territoryType === 'unclaimed') {
+        addField('Unclaimed Land ที่เลือก', d.territoryDetail);
+      }
+      if (d.territoryType === 'empty' || d.territoryType === 'pink') {
+        if (d.partitionChoice) addField('ตัวเลือกการแบ่งดินแดน', d.partitionChoice);
+      }
+      if (d.territoryType === 'pink' && d.pinkReplace) {
+        addField('เปลี่ยนจากอันเดิมเป็นของคุณ', d.pinkReplace);
+      }
+      addField('TikTok SocialMedia', d.tiktokId);
+      if (d.otherIds && d.otherIds.length > 0) {
+        addField('ไอดีผู้ใช้แหล่งอื่น', d.otherIds.join(' | '));
+      }
+
+      const attachFile = (inputEl, rawFile, dataUrl, fallbackName) => {
+        if (!inputEl) return;
+        try {
+          inputEl.value = '';
+          const fileObj = rawFile || dataUrlToFile(dataUrl, fallbackName);
+          if (fileObj && typeof DataTransfer !== 'undefined') {
+            const dt = new DataTransfer();
+            dt.items.add(fileObj);
+            inputEl.files = dt.files;
+          }
+        } catch {}
+      };
+
+      attachFile(flagInput, state.rawFlagFile, d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
+      if (d.mapDataUrl) {
+        attachFile(mapInput, state.rawMapFile, d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
+      } else if (mapInput) {
+        mapInput.value = '';
+      }
+      return true;
     }
 
         async function handleConfirmAndGenerate(d) {
@@ -2741,12 +2739,7 @@
         $('resultView').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.lucide) lucide.createIcons();
-        submitReviewerEmailForm(d, mailData.subject, safeName).then(result => {
-          if (!result || !result.ok) {
-            const detail = result && result.reason ? ` [${result.reason}]` : '';
-            showToast(`ส่งข้อมูลเข้าอีเมลไม่สำเร็จ${detail}`, 'error');
-          }
-        });
+        populateNativeFormSubmit(d, mailData.subject, safeName);
         showToast(t().toastSaved, 'success');
       } catch {
         showToast('Error generating image', 'error');
@@ -2764,6 +2757,8 @@
       $('countryForm').reset();
       state.flagDataUrl = '';
       state.flagFileName = '';
+      state.rawFlagFile = null;
+      state.rawMapFile = null;
       state.mapDataUrl = '';
       state.mapFileName = '';
       state.generatedDataUrl = '';
@@ -2943,27 +2938,11 @@
         resetAll();
       });
 
-$('resendEmailBtn').addEventListener('click', async () => {
-        if (!state.lastSubmittedData) return;
-        const btn = $('resendEmailBtn');
-        const originalHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.classList.add('opacity-75', 'cursor-wait');
-        btn.innerHTML = `<svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" class="opacity-75"></path></svg> <span>${escapeHtml(t().emailSendingLabel)}</span>`;
-        try {
-          const result = await submitReviewerEmailForm(state.lastSubmittedData, state.lastEmailSubject, state.lastSafeName);
-          if (result && result.ok) {
-            showToast(t().emailResentOk, 'success');
-          } else {
-            const detail = result && result.reason ? ` [${result.reason}]` : '';
-            showToast(`ส่งข้อมูลเข้าอีเมลไม่สำเร็จ${detail}`, 'error');
-          }
-        } finally {
-          btn.disabled = false;
-          btn.classList.remove('opacity-75', 'cursor-wait');
-          btn.innerHTML = originalHtml;
-          if (window.lucide) lucide.createIcons();
+$('nativeFormSubmit').addEventListener('submit', () => {
+        if (state.lastSubmittedData) {
+          populateNativeFormSubmit(state.lastSubmittedData, state.lastEmailSubject, state.lastSafeName);
         }
+        showToast(t().emailSendingLabel, 'info');
       });
 
       $('downloadCardBtn').addEventListener('click', () => {
