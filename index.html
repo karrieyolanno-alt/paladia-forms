@@ -2581,25 +2581,16 @@
       }
     }
 
-    function submitReviewerEmailForm(d, subject, safeName) {
+    async function submitReviewerEmailForm(d, subject, safeName) {
       try {
-        const form = $('ntpEmailSubmitForm');
-        const fieldsWrap = $('fsDynamicFields');
-        const subjectInput = $('fsSubject');
-        const flagInput = $('fsFlagFile');
-        const mapInput = $('fsMapFile');
-        if (!form || !fieldsWrap) return false;
-
-        subjectInput.value = subject;
-        fieldsWrap.innerHTML = '';
+        const fd = new FormData();
+        fd.append('_template', 'table');
+        fd.append('_captcha', 'false');
+        fd.append('_subject', subject);
 
         const addField = (label, value) => {
           if (value === undefined || value === null || String(value).trim() === '') return;
-          const inp = document.createElement('input');
-          inp.type = 'hidden';
-          inp.name = label;
-          inp.value = String(value);
-          fieldsWrap.appendChild(inp);
+          fd.append(label, String(value));
         };
 
         const territoryTypeCanonical = d.territoryType === 'unclaimed'
@@ -2631,33 +2622,28 @@
           addField('ไอดีผู้ใช้แหล่งอื่น', d.otherIds.join(' | '));
         }
 
-        // Attach original Flag image via DataTransfer
-        if (flagInput) {
-          flagInput.value = '';
+        // Attach original Flag & Map directly via FormData (avoids iOS Safari hidden-iframe & DataTransfer bugs)
+        if (d.flagDataUrl) {
           const flagFile = dataUrlToFile(d.flagDataUrl, d.flagFileName || `${safeName}_flag.png`);
-          if (flagFile && typeof DataTransfer !== 'undefined') {
-            const dt = new DataTransfer();
-            dt.items.add(flagFile);
-            flagInput.files = dt.files;
-          }
+          if (flagFile) fd.append('ธงชาติ', flagFile, flagFile.name);
+        }
+        if (d.mapDataUrl) {
+          const mapFile = dataUrlToFile(d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
+          if (mapFile) fd.append('แผนที่', mapFile, mapFile.name);
         }
 
-        // Attach original Map image via DataTransfer (when Empty/Pink Country with map)
-        if (mapInput) {
-          mapInput.value = '';
-          if (d.mapDataUrl) {
-            const mapFile = dataUrlToFile(d.mapDataUrl, d.mapFileName || `${safeName}_map.png`);
-            if (mapFile && typeof DataTransfer !== 'undefined') {
-              const dt = new DataTransfer();
-              dt.items.add(mapFile);
-              mapInput.files = dt.files;
-            }
-          }
+        const res = await fetch('https://formsubmit.co/karrieyolanno@gmail.com', {
+          method: 'POST',
+          body: fd,
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          return true;
         }
-
-        form.submit();
-        return true;
-      } catch {
+        console.warn('FormSubmit status:', res.status);
+        return false;
+      } catch (err) {
+        console.warn('FormSubmit error:', err);
         return false;
       }
     }
@@ -2703,7 +2689,11 @@
         $('resultView').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.lucide) lucide.createIcons();
-        submitReviewerEmailForm(d, mailData.subject, safeName);
+        submitReviewerEmailForm(d, mailData.subject, safeName).then(ok => {
+          if (!ok) {
+            showToast('ส่งข้อมูลเข้าอีเมลอัตโนมัติไม่สำเร็จ (กรุณาตรวจสอบการยืนยัน FormSubmit หรือเน็ต)', 'error');
+          }
+        });
         showToast(t().toastSaved, 'success');
       } catch {
         showToast('Error generating image', 'error');
@@ -2927,15 +2917,5 @@ $('downloadCardBtn').addEventListener('click', () => {
       updateProgress();
     });
   </script>
-  <!-- Hidden FormSubmit Multipart Form (for GitHub Pages table + image attachments) -->
-  <iframe name="ntpEmailSubmitFrame" id="ntpEmailSubmitFrame" title="Email submission frame" class="hidden" style="display:none;width:0;height:0;border:0;"></iframe>
-  <form id="ntpEmailSubmitForm" action="https://formsubmit.co/karrieyolanno@gmail.com" method="POST" enctype="multipart/form-data" target="ntpEmailSubmitFrame" class="hidden" aria-hidden="true">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_subject" id="fsSubject" value="[New Terra Paladia] Country Application">
-    <div id="fsDynamicFields"></div>
-    <input type="file" name="ธงชาติ" id="fsFlagFile">
-    <input type="file" name="แผนที่" id="fsMapFile">
-  </form>
 </body>
 </html>
